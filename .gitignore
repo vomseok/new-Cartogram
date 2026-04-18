@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# QGIS
+*.qgz~
+*.qgs~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 개발용 임시 파일
+*.log
+*.tmp
+*.bak
+.vscode/
+.idea/
+
+# 프로토타입 실행 산출물 (재현 가능하므로 제외)
+KSC-CPEM/figures_v3/
+KSC-CPEM/run_output/
+
+# 커밋은 하되 대용량은 제외하고 싶을 경우 주석 해제
+# *.gpkg
+# *.pdf
+
+# Node (빌드 스크립트 의존)
+node_modules/
+package-lock.json
+
+# docx 빌드 산출물 임시
+doc_build/node_modules/
+
+# Microsoft Office 임시 락 파일
+~$*
+.~lock.*

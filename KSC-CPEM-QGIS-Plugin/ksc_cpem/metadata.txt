@@ -1,0 +1,12 @@
+[general]
+name=KSC-CPEM
+qgisMinimumVersion=3.22
+qgisMaximumVersion=3.99
+description=Kim & Lee (2006) Cartogram-based Policy Evaluation Model. 시간거리 카토그램 기반 정책효과(공간압축·가용국토·형평성·통합) 표준 판정. OSRM/Kakao/TMAP 자동수집 + 이동수단별 + 복합이용(multimodal) + 새 노선 오버레이.
+about=KSC-CPEM is a QGIS plugin that quantifies the effect of transport and population policies using a standardized spatial analysis model derived from Kim So-yeon and Lee Keum-suk (2006). It (1) auto-fetches OD travel-time matrices from OSRM / Kakao Mobility / TMAP per transport mode (driving, pedestrian, transit), (2) combines mode-specific T matrices into a multimodal T via min-of-modes or mode-share weighted average, (3) applies hypothetical "new route" scenarios via Floyd-Warshall overlay, (4) computes four standardized indices (SCI, ENLI/FLC, DEI, IPEI), (5) generates Base-anchored Embedding cartograms (point+buffer or polygon-deformed), and (6) runs a six-test validation battery. Eight Processing algorithms + wizard launcher.
+version=1.2.1
+author=KSC-CPEM Authors
+email=ksc-cpem@example.org
+
+tracker=https://example.org/ksc-cpem/issues
+repository=h

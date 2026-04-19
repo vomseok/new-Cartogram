@@ -9,10 +9,15 @@
 ```
 KSC-CPEM/
 ├── KSC-CPEM_모델설계서.docx   ← 학술 논문 수준 모델 설계 문서 (이 파일이 본 산출물의 핵심)
-├── run_analysis.py            ← 한 번에 실행하는 드라이버
+├── run_analysis.py            ← 한 번에 실행하는 드라이버 (로컬 Dijkstra)
+├── fetch_t_matrix.py          ← ★ T 자동생성 CLI (OSRM/Kakao/TMAP)
+├── combine_modes.py           ← ★ 복합이용 T 결합 CLI (min / weighted)
+├── overlay_routes.py          ← ★ 새 노선 오버레이 CLI (Floyd-Warshall)
 ├── src/
 │   ├── data.py                ← 한국 32개 시 데이터 + Before/After 시나리오
 │   ├── travel_time.py         ← Haversine + Dijkstra OD 시간행렬
+│   ├── web_routing.py         ← ★ OSRM/Kakao/TMAP API 클라이언트
+│   ├── route_overlay.py       ← ★ Floyd-Warshall 오버레이 코어
 │   ├── indices.py             ← SCI / ENLI / FLC / DEI / IPEI 지표
 │   ├── standardize.py         ← Base-anchored Embedding 표준화
 │   ├── validate.py            ← V1~V6 검증 배터리
@@ -23,6 +28,44 @@ KSC-CPEM/
     ├── regional_indices.csv   ← 도시별 SCIᵢ / Hansen 접근도
     └── validation.csv         ← 6개 검증 결과
 ```
+
+## ★ T 자동생성 CLI 사용법 (교통부문, v1.2 추가)
+
+QGIS 없이도 순수 Python으로 웹 라우팅 API를 호출해 OD 시간행렬을 자동 생성한다.
+입력 CSV 필드: `name, lon, lat` (첫 줄 헤더)
+
+```bash
+# 1. OSRM 자동차 (키 불필요)
+python fetch_t_matrix.py -i cities.csv -p OSRM -m driving -o T_car.csv
+
+# 2. Kakao Mobility 자동차 + 실시간교통 (REST Key 필요)
+export KAKAO_REST_KEY=xxxxxxxxxxxx
+python fetch_t_matrix.py -i cities.csv -p Kakao -m driving -o T_kakao.csv
+
+# 3. TMAP 대중교통(환승·버스·지하철 포함) — 다음지도의 현대적 대안 (APP KEY 필요)
+export TMAP_APP_KEY=xxxxxxxxxxxx
+python fetch_t_matrix.py -i cities.csv -p TMAP -m transit -o T_transit.csv
+
+# 4. 복합이용(multimodal) 결합 — 최단모드
+python combine_modes.py T_car.csv T_transit.csv T_walk.csv \
+                        --method min --output T_multimodal.csv
+
+#    또는 mode-share 가중평균
+python combine_modes.py T_car.csv T_transit.csv T_walk.csv \
+                        --method weighted --weights 0.6,0.3,0.1 \
+                        --output T_multimodal.csv
+
+# 5. 새 노선 시나리오 오버레이 (예: KTX 가설선 추가)
+# new_routes.csv: from_name, to_name, speed_kmh
+python overlay_routes.py --t0 T0.csv --routes new_routes.csv \
+                         --coords cities.csv --output T1.csv
+```
+
+API 키 발급:
+- **Kakao Mobility REST Key**: https://developers.kakao.com (무료 한도)
+- **TMAP APP KEY**: https://openapi.sk.com (무료 한도)
+- OSRM 은 공개 데모 서버(`router.project-osrm.org`) 이므로 불필요.
+
 
 ## 4대 표준 지표 — 무엇을 어떻게 판정하는가
 

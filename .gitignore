@@ -38,7 +38,3 @@ package-lock.json
 
 # docx 빌드 산출물 임시
 doc_build/node_modules/
-
-# Microsoft Office 임시 락 파일
-~$*
-.~lock.*

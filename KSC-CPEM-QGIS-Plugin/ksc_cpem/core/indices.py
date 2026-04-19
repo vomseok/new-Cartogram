@@ -140,7 +140,7 @@ def weighted_gini(values: np.ndarray, weights: np.ndarray) -> float:
     # 사다리꼴
     Lx = np.concatenate([[0.0], Lx])
     Ly = np.concatenate([[0.0], Ly])
-    auc = np.trapz(Ly, Lx)
+    auc = float(np.sum(0.5 * (Ly[:-1] + Ly[1:]) * np.diff(Lx)))  # 버전중립 사다리꼴
     return float(1.0 - 2.0 * auc)
 
 
